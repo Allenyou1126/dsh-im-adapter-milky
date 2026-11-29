@@ -96,11 +96,11 @@ Milky's `message_seq` is unique only inside one conversation, while the host key
 
 The sender display name (the `from` the model sees on `<im-message>`) always carries the QQ number:
 
-- with a friend remark or group card: `remark<QQ> (nickname)`
-- without one: `nickname<QQ>`
-- with neither (for example a temp session): `<QQ>`
+- with a friend remark or group card: `remark＜QQ＞ (nickname)`
+- without one: `nickname＜QQ＞`
+- with neither (for example a temp session): `＜QQ＞`
 
-A quoted message's `quote-from` uses `name<QQ>`, or `<QQ>` when the event carried no name.
+The brackets are full-width `＜`/`＞`, so DSH's XML attribute escaping leaves them intact instead of turning them into `&lt;`/`&gt;`; the model sees the literal format above. A quoted message's `quote-from` uses `name＜QQ＞`, or `＜QQ＞` when the event carried no name.
 
 ### sources and defaultDispatch
 
