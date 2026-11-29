@@ -1,0 +1,20 @@
+# Insert the Milky protocol adapter into a profile that already mounts the IM
+# bundle (@deepseek-ai/dsh-im-bundle): im-http, im-core, im and its session
+# commands.
+#
+# A profile patch may override this row's config by id. A matching override
+# replaces the whole `config` object instead of deep-merging it, so write every
+# field the deployment needs.
+- insert:
+    - id: im-milky
+      name: 'dsh-im-adapter-milky'
+      inject:
+        - im
+      isolate:
+        http: im
+      config:
+        baseUrl: !!js process.env.DSH_MILKY_BASE_URL || 'http://127.0.0.1:3000'
+        accessToken: !!js process.env.DSH_MILKY_ACCESS_TOKEN
+        # Bot QQ number. 0 means "learn it from get_login_info after connecting";
+        # set it to pin the `milky:<uin>` bot id before the connection opens.
+        userId: !!js Number(process.env.DSH_MILKY_USER_ID) || 0

@@ -1,0 +1,23 @@
+{
+  "time": 1700000001,
+  "self_id": 10001,
+  "event_type": "message_receive",
+  "data": {
+    "message_scene": "friend",
+    "peer_id": 40004,
+    "message_seq": 7,
+    "sender_id": 40004,
+    "time": 1700000001,
+    "friend": {
+      "user_id": 40004,
+      "nickname": "好友昵称",
+      "remark": "好友备注",
+      "sex": "unknown",
+      "qid": "qid",
+      "category": { "category_id": 1, "category_name": "默认" }
+    },
+    "segments": [
+      { "type": "text", "data": { "text": "单聊消息" } }
+    ]
+  }
+}

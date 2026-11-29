@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Milky IM 适配器",
+    "description": "把 Milky 协议端（QQ）接入 DeepSeek Harness IM Bundle：支持群聊、单聊、富消息、媒体读取与文件发送。"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "dsh-im-adapter-milky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Milky protocol (QQ) adapter bundle for the DeepSeek Harness IM bundle.",
+  "author": "Allenyou1126",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Allenyou1126/dsh-im-adapter-milky.git"
+  },
+  "homepage": "https://github.com/Allenyou1126/dsh-im-adapter-milky#readme",
+  "bugs": {
+    "url": "https://github.com/Allenyou1126/dsh-im-adapter-milky/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'",
+    "check": "node --check index.js && find lib test -name '*.js' -exec node --check {} +"
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis-plugin-im-core": "~5.0.1-alpha.2",
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis-plugin-http": "1.6.1-alpha.2",
+    "@deepseek-ai/cordis-plugin-im-core": "5.0.1-alpha.2",
+    "@deepseek-ai/cordis-plugin-im-markdown": "4.0.1-alpha.2",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.2"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "im",
+    "milky",
+    "qq"
+  ],
+  "dependencies": {
+    "@saltify/milky-tea": "^0.2.4"
+  }
+}

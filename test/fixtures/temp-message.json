@@ -1,0 +1,21 @@
+{
+  "time": 1700000002,
+  "self_id": 10001,
+  "event_type": "message_receive",
+  "data": {
+    "message_scene": "temp",
+    "peer_id": 123456,
+    "message_seq": 9,
+    "sender_id": 50005,
+    "time": 1700000002,
+    "group": {
+      "group_id": 123456,
+      "group_name": "来源群",
+      "member_count": 10,
+      "max_member_count": 200
+    },
+    "segments": [
+      { "type": "text", "data": { "text": "临时会话" } }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Milky IM adapter",
+    "description": "Connects a Milky protocol endpoint (QQ) to the DeepSeek Harness IM bundle: groups, direct chats, rich messages, media and file sending."
+  }
+}

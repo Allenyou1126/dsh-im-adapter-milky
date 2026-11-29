@@ -1,0 +1,138 @@
+{
+  "time": 1700000000,
+  "self_id": 10001,
+  "event_type": "message_receive",
+  "data": {
+    "message_scene": "group",
+    "peer_id": 123456,
+    "message_seq": 42,
+    "sender_id": 20002,
+    "time": 1700000000,
+    "group": {
+      "group_id": 123456,
+      "group_name": "测试群",
+      "member_count": 10,
+      "max_member_count": 200
+    },
+    "group_member": {
+      "user_id": 20002,
+      "nickname": "小明",
+      "card": "小明同学",
+      "sex": "unknown",
+      "group_id": 123456,
+      "role": "member"
+    },
+    "segments": [
+      {
+        "type": "text",
+        "data": { "text": "你好 " }
+      },
+      {
+        "type": "mention",
+        "data": { "user_id": 10001, "name": "机器人" }
+      },
+      {
+        "type": "mention_all",
+        "data": {}
+      },
+      {
+        "type": "mention",
+        "data": { "user_id": 30003, "name": "小红" }
+      },
+      {
+        "type": "reply",
+        "data": {
+          "message_seq": 41,
+          "sender_id": 30003,
+          "sender_name": "小红",
+          "time": 1699999999,
+          "segments": [
+            { "type": "text", "data": { "text": "原消息" } }
+          ]
+        }
+      },
+      {
+        "type": "image",
+        "data": {
+          "resource_id": "res-1",
+          "temp_url": "https://multimedia.example/image",
+          "width": 640,
+          "height": 480,
+          "summary": "图片预览",
+          "sub_type": "normal"
+        }
+      },
+      {
+        "type": "record",
+        "data": {
+          "resource_id": "res-2",
+          "temp_url": "https://multimedia.example/voice",
+          "duration": 3
+        }
+      },
+      {
+        "type": "video",
+        "data": {
+          "resource_id": "res-3",
+          "temp_url": "https://multimedia.example/video",
+          "width": 1280,
+          "height": 720,
+          "duration": 12
+        }
+      },
+      {
+        "type": "file",
+        "data": {
+          "file_id": "file-1",
+          "file_name": "报告.pdf",
+          "file_size": 1024
+        }
+      },
+      {
+        "type": "forward",
+        "data": {
+          "forward_id": "forward-1",
+          "title": "聊天记录",
+          "summary": "摘要",
+          "preview": ["A: 1", "B: 2"]
+        }
+      },
+      {
+        "type": "face",
+        "data": { "face_id": "1", "is_large": false }
+      },
+      {
+        "type": "market_face",
+        "data": {
+          "emoji_package_id": 1,
+          "emoji_id": "e1",
+          "key": "k",
+          "summary": "表情",
+          "url": "https://multimedia.example/face"
+        }
+      },
+      {
+        "type": "light_app",
+        "data": {
+          "app_name": "小程序",
+          "json_payload": "{\"a\":1}"
+        }
+      },
+      {
+        "type": "xml",
+        "data": {
+          "service_id": 1,
+          "xml_payload": "<msg/>"
+        }
+      },
+      {
+        "type": "markdown",
+        "data": { "content": "**粗体**" }
+      },
+      {
+        "type": "unknown_segment",
+        "data": { "x": 1 }
+      }
+    ]
+  }
+}
