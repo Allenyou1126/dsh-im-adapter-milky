@@ -94,6 +94,14 @@ recallWindowMs: 120000
 
 Milky's `message_seq` is unique only inside one conversation, while the host keys messages as `bot|messageId`. The adapter therefore embeds `scene:peer` in the message id and exposes the bare seq as an alias for quotes.
 
+The sender display name (the `from` the model sees on `<im-message>`) always carries the QQ number:
+
+- with a friend remark or group card: `remark<QQ> (nickname)`
+- without one: `nickname<QQ>`
+- with neither (for example a temp session): `<QQ>`
+
+A quoted message's `quote-from` uses `name<QQ>`, or `<QQ>` when the event carried no name.
+
 ### sources and defaultDispatch
 
 ```yaml

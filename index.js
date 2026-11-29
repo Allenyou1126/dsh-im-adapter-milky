@@ -13,6 +13,8 @@ export { MilkyApiError, classify } from './lib/errors.js'
 export {
   chatId, messageId, parseChatTarget, parseMessageId, quoteSeq,
 } from './lib/ids.js'
-export { decodeEvent, decodeMessage, readMilkyReferrer } from './lib/decode.js'
+export {
+  decodeEvent, decodeMessage, formatSenderName, readMilkyReferrer,
+} from './lib/decode.js'
 export { createTextMode } from './lib/modes/index.js'
 export { MilkyTransport } from './lib/transport.js'

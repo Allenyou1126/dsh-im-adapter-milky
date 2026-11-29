@@ -94,6 +94,14 @@ recallWindowMs: 120000
 
 `message_seq` 只在单个会话内唯一；DSH 的消息键是 `bot|messageId`，不含 chat。因此适配器把 `scene:peer` 编进消息 id，并把裸 seq 放在 `aliases` 中供引用回复使用。
 
+发送者显示名（模型在 `<im-message from="…">` 里看到的值）始终带 QQ 号：
+
+- 有好友备注或群昵称：`备注<QQ号> (QQ昵称)`
+- 没有备注：`QQ昵称<QQ号>`
+- 两者都没有（例如临时会话）：`<QQ号>`
+
+引用消息的 `quote-from` 使用 `名字<QQ号>`；没有名字时使用 `<QQ号>`。
+
 ### sources 与 defaultDispatch
 
 ```yaml
