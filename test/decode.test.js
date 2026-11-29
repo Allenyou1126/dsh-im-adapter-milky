@@ -34,7 +34,7 @@ test('a group message decodes text, mentions, quote, media, forward and cards', 
   assert.deepEqual(message.aliases, ['42'])
   assert.deepEqual(message.chat, { id: 'group:123456', type: 'group', name: '测试群' })
   assert.equal(message.sender.id, '20002')
-  assert.equal(message.sender.name, '小明同学＜20002＞ (小明)')
+  assert.equal(message.sender.name, '小明同学[20002] (小明)')
   assert.equal(message.sender.role, 'member')
   assert.deepEqual(message.mentions, {
     self: true,
@@ -44,7 +44,7 @@ test('a group message decodes text, mentions, quote, media, forward and cards', 
   assert.equal(message.time, 1_700_000_000_000)
 
   assert.equal(message.quote.id, 'group:123456:41')
-  assert.deepEqual(message.quote.sender, { id: '30003', name: '小红＜30003＞' })
+  assert.deepEqual(message.quote.sender, { id: '30003', name: '小红[30003]' })
   assert.equal(message.quote.content.children[0].children[0].attrs.content, '原消息')
 
   const nodes = nodesOf(message.content)
@@ -92,7 +92,7 @@ test('a friend message is a direct chat named by the remark', async (t) => {
   const message = session.event.message
   assert.equal(message.id, 'friend:40004:7')
   assert.deepEqual(message.chat, { id: 'user:40004', type: 'direct', name: '好友备注' })
-  assert.equal(message.sender.name, '好友备注＜40004＞ (好友昵称)')
+  assert.equal(message.sender.name, '好友备注[40004] (好友昵称)')
   assert.equal(message.mentions.self, true)
   assert.equal(message.time, 1_700_000_001_000)
 })
@@ -105,7 +105,7 @@ test('a temp message becomes a direct chat keyed by its sender', async (t) => {
   assert.equal(message.id, 'temp:50005:9')
   assert.deepEqual(message.chat, { id: 'user:50005', type: 'direct' })
   assert.equal(message.sender.id, '50005')
-  assert.equal(message.sender.name, '＜50005＞')
+  assert.equal(message.sender.name, '[50005]')
   assert.equal(message.mentions.self, true)
   assert.equal(message.referrer.scene, 'temp')
   assert.equal(message.referrer.peerId, '123456')
@@ -163,10 +163,10 @@ test('the referrer guard refuses foreign shapes', () => {
 })
 
 test('sender names always carry the QQ number and use the remark when present', () => {
-  assert.equal(formatSenderName('备注', '昵称', 123), '备注＜123＞ (昵称)')
-  assert.equal(formatSenderName(undefined, '昵称', 123), '昵称＜123＞')
-  assert.equal(formatSenderName('备注', undefined, 123), '备注＜123＞')
-  assert.equal(formatSenderName(undefined, undefined, 123), '＜123＞')
+  assert.equal(formatSenderName('备注', '昵称', 123), '备注[123] (昵称)')
+  assert.equal(formatSenderName(undefined, '昵称', 123), '昵称[123]')
+  assert.equal(formatSenderName('备注', undefined, 123), '备注[123]')
+  assert.equal(formatSenderName(undefined, undefined, 123), '[123]')
 })
 
 test('a sender without a remark uses the QQ nickname and number', async (t) => {
@@ -187,5 +187,5 @@ test('a sender without a remark uses the QQ nickname and number', async (t) => {
       segments: [{ type: 'text', data: { text: 'x' } }],
     },
   })
-  assert.equal(session.event.message.sender.name, '只有昵称＜20002＞')
+  assert.equal(session.event.message.sender.name, '只有昵称[20002]')
 })
